@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Kye Hunter | Enterprise Systems &amp; Endpoint Engineer</title>
+  <meta name="description" content="Kye Hunter's professional portfolio of Microsoft endpoint engineering, identity management, enterprise infrastructure modernization, and customer-facing technology solutions.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --ink: #102e38;
+      --muted: #496368;
+      --rust: #9c3e24;
+      --line: #c8d2cc;
+      --paper: #f9f8f3;
+      --sage: #e6efe9;
+      --white: #fff;
+      --radius: 14px;
+      --page: 1190px;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Segoe UI", Arial, sans-serif; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid #9c3e24; outline-offset: 4px; border-radius: 3px; }
+    a:hover { color: var(--rust); }
+    .wrap { width: min(var(--page), 88%); margin-inline: auto; }
+    .skip { position: absolute; top: 10px; left: 12px; padding: 10px 15px; color: white; background: var(--ink); transform: translateY(-160%); z-index: 10; }
+    .skip:focus { transform: none; }
+    h1, h2, h3, p, ul, ol { margin-top: 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.045em; }
+    h1 { font-size: clamp(43px, 5.2vw, 77px); line-height: 1.035; margin-bottom: 24px; }
+    h2 { font-size: clamp(32px, 4vw, 54px); line-height: 1.06; margin-bottom: 16px; }
+    h3 { font-size: 1.18rem; line-height: 1.3; margin-bottom: 10px; }
+    p { margin-bottom: 16px; }
+    header { border-bottom: 1px solid var(--line); }
+    .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .header-inner { padding-block: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; font-size: 1.14rem; white-space: nowrap; }
+    .brand-mark { display: inline-grid; place-items: center; width: 42px; height: 42px; background: var(--ink); color: white; border-radius: 6px; font: italic 20px Georgia, serif; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+    nav a { text-decoration: none; font-size: .92rem; font-weight: 600; padding-block: 5px; }
+    .eyebrow { color: var(--rust); font-size: .77rem; line-height: 1.4; font-weight: 750; letter-spacing: .085em; text-transform: uppercase; margin-bottom: 16px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 6%; padding-block: 72px 56px; }
+    .hero h1 em { color: var(--rust); font-weight: 400; }
+    .lead { font-size: clamp(1rem, 1.65vw, 1.18rem); max-width: 62ch; margin-bottom: 20px; }
+    .hero p:not(.eyebrow) { color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 12px 19px; border: 1px solid var(--ink); background: var(--ink); color: white; font-size: .92rem; font-weight: 700; border-radius: 6px; text-decoration: none; min-height: 46px; }
+    .btn:hover { background: var(--rust); border-color: var(--rust); color: white; }
+    .btn.secondary { background: transparent; color: var(--ink); }
+    .btn.secondary:hover { background: var(--sage); color: var(--ink); border-color: var(--ink); }
+    .workflow { background: #123b43; color: white; border-radius: var(--radius); padding: 30px; border: 1px solid #28545c; }
+    .workflow .eyebrow { color: #ffc298; }
+    .workflow h2 { font-size: 29px; line-height: 1.12; letter-spacing: -.025em; }
+    .workflow ol { list-style: none; padding: 0; margin-bottom: 0; }
+    .workflow li { position: relative; padding: 0 0 19px 28px; font-weight: 650; line-height: 1.4; }
+    .workflow li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 9px; height: 9px; background: #ffc298; border-radius: 50%; }
+    .workflow li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 19px; bottom: 3px; border-left: 1px solid #789da0; }
+    .workflow li:last-child { padding-bottom: 0; }
+    .workflow small { display: block; color: #c2dcdc; margin-top: 3px; font-size: .86rem; font-weight: 400; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-block: 1px solid var(--line); margin-bottom: 56px; }
+    .metric { padding: 22px 20px 24px 0; }
+    .metric + .metric { border-left: 1px solid var(--line); padding-left: 26px; }
+    .metric strong { display: block; font: 400 clamp(28px,3vw,40px)/1.15 Georgia,serif; letter-spacing: -.035em; }
+    .metric span { display: block; color: var(--muted); font-size: .91rem; margin-top: 5px; }
+    .section { padding-block: 0 64px; }
+    .section-head { max-width: 72ch; margin-bottom: 30px; }
+    .section-head p { color: var(--muted); }
+    .feature { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.22fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fffefa; margin-bottom: 20px; }
+    .feature-side { padding: 30px; background: var(--sage); }
+    .feature-body { padding: 30px; }
+    .feature-body h3 { margin-top: 21px; }
+    .feature-body h3:first-child { margin-top: 0; }
+    .feature-body > *:last-child { margin-bottom: 0; }
+    .feature-side h3 { font: 400 clamp(26px, 3vw, 36px)/1.12 Georgia, serif; letter-spacing: -.035em; }
+    .classification { display: inline-block; border-radius: 4px; background: #d7e6dc; color: #19414a; font-size: .73rem; font-weight: 750; padding: 4px 9px; margin-bottom: 17px; letter-spacing: .015em; }
+    .classification.illustrative { background: #f3e6d8; color: #79331f; }
+    .classification.independent { background: #dde6ee; color: #214663; }
+    .tags { list-style: none; padding: 0; margin: 20px 0 0; display: flex; gap: 7px; flex-wrap: wrap; }
+    .tags li { border: 1px solid #aebfb8; border-radius: 4px; padding: 3px 9px; font-size: .8rem; line-height: 1.4; }
+    .outcome { border-left: 3px solid var(--rust); padding: 4px 0 4px 15px; color: var(--rust); font-weight: 650; margin-top: 20px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .project { min-width: 0; padding: 26px; border: 1px solid var(--line); background: #fffefa; border-radius: var(--radius); }
+    .project h3 { font-size: 1.32rem; }
+    .project p { color: var(--muted); }
+    .project > *:last-child { margin-bottom: 0; }
+    .project .tags li { color: var(--ink); }
+    .solutions { background: var(--sage); border-block: 1px solid var(--line); padding-block: 58px; margin-bottom: 56px; }
+    .solutions .section-head { margin-bottom: 24px; }
+    .scenario { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 30px; padding: 30px; background: var(--paper); border: 1px solid #b9c9bf; border-radius: var(--radius); margin-bottom: 20px; }
+    .scenario:last-child { margin-bottom: 0; }
+    .scenario h3 { font: 400 30px/1.12 Georgia,serif; letter-spacing: -.03em; }
+    .scenario p { color: var(--muted); }
+    .scenario ol { margin-bottom: 0; padding-left: 1.4rem; }
+    .scenario li { margin-bottom: 11px; padding-left: 4px; }
+    .scenario li:last-child { margin-bottom: 0; }
+    .scenario li strong { display: block; }
+    .section.credentials { border-bottom: 1px solid var(--line); padding-bottom: 48px; }
+    .credential-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .credential-list { border-top: 1px solid var(--line); padding: 20px 0 0; }
+    .credential-list ul { padding-left: 20px; margin-bottom: 0; }
+    .credential-list li { margin-bottom: 5px; }
+    .credential-list p { color: var(--muted); margin: 0; }
+    footer { padding-block: 38px; }
+    footer h2 { font-size: clamp(28px,3.5vw,42px); margin-bottom: 8px; }
+    footer p { margin-bottom: 0; color: var(--muted); }
+    footer .actions { margin-top: 0; }
+    .back-top { font-size: .9rem; font-weight: 600; }
+    @media (max-width: 820px) {
+      .wrap { width: 90%; }
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 12px; padding-block: 16px; }
+      nav { gap: 8px 18px; }
+      .hero { grid-template-columns: minmax(0,1fr); gap: 28px; padding-block: 42px 34px; }
+      .workflow { padding: 24px; }
+      .metrics { margin-bottom: 42px; }
+      .metric { padding: 17px 10px 17px 0; }
+      .metric + .metric { padding-left: 12px; }
+      .metric strong { font-size: clamp(21px,4vw,32px); }
+      .metric span { font-size: .8rem; }
+      .section { padding-block: 0 46px; }
+      .feature, .scenario { grid-template-columns: minmax(0,1fr); }
+      .feature-side, .feature-body, .project, .scenario { padding: 23px; }
+      .scenario { gap: 8px; }
+      .solutions { padding-block: 40px; margin-bottom: 42px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      h1 { font-size: clamp(36px,10vw,49px); }
+      .project-grid, .credential-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+      .metrics { grid-template-columns: minmax(0,1fr); }
+      .metric, .metric + .metric { padding: 12px 0; border-left: 0; }
+      .metric + .metric { border-top: 1px solid var(--line); }
+      .metric strong { font-size: 28px; }
+      .hero .actions .btn { width: 100%; }
+      .brand { font-size: 1.06rem; }
+      nav a { font-size: .87rem; }
+      .feature-side, .feature-body, .project, .scenario { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: white; color: black; font-size: 11pt; }
+      .wrap { width: 100%; }
+      header, .actions, .skip, .workflow { display: none; }
+      .hero, .feature, .scenario, .project-grid { display: block; }
+      .hero, .section, .solutions { padding-block: 16px; margin: 0; }
+      .metrics { margin-bottom: 16px; }
+      .project, .feature, .scenario { break-inside: avoid; margin-bottom: 12px; }
+      h1 { font-size: 34pt; } h2 { font-size: 24pt; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">KH</span> Kye Hunter</a>
+      <nav aria-label="Main navigation">
+        <a href="#engineering">Engineering</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <p class="eyebrow">Kye Hunter · Washington, DC metro area</p>
+          <h1 id="hero-heading">Enterprise systems &amp; <em>endpoint engineering.</em></h1>
+          <p class="lead">I'm an enterprise IT professional with 12+ years of experience supporting Microsoft environments, endpoint management, identity and access management, infrastructure modernization and IT automation.</p>
+          <p>My work focuses on improving operational efficiency, security and the employee technology experience.</p>
+          <div class="actions">
+            <a class="btn" href="#engineering">Explore engineering work <span aria-hidden="true">↓</span></a>
+            <a class="btn secondary" href="#solutions">View solution designs</a>
+          </div>
+        </div>
+        <aside class="workflow" aria-labelledby="workflow-heading">
+          <p class="eyebrow">Microsoft endpoint provisioning</p>
+          <h2 id="workflow-heading">From device setup to productive work</h2>
+          <ol>
+            <li>Join the device<small>Microsoft Entra ID</small></li>
+            <li>Enroll automatically<small>Microsoft Intune</small></li>
+            <li>Target policies and applications<small>Group-based assignments</small></li>
+            <li>Verify configuration<small>Compliance and remediation</small></li>
+          </ol>
+        </aside>
+      </section>
+
+      <div class="metrics" aria-label="Professional experience summary">
+        <div class="metric"><strong>12+ years</strong><span>Enterprise IT experience</span></div>
+        <div class="metric"><strong>1,000+ endpoints</strong><span>Intune environment scope</span></div>
+        <div class="metric"><strong>11+ locations</strong><span>Organizational support scope</span></div>
+      </div>
+
+      <section class="section" id="engineering" aria-labelledby="engineering-heading">
+        <div class="section-head">
+          <h2 id="engineering-heading">Engineering</h2>
+          <p>Selected professional work in endpoint provisioning, identity management and enterprise infrastructure modernization.</p>
+        </div>
+
+        <article id="intune-provisioning" class="feature">
+          <div class="feature-side">
+            <span class="classification">Professional experience</span>
+            <h3>Modernizing Windows endpoint provisioning</h3>
+            <p>Moving from individual application assignments toward a repeatable, group-driven onboarding process.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Intune</li><li>Entra ID</li><li>Windows</li><li>PowerShell</li>
+            </ul>
+          </div>
+          <div class="feature-body">
+            <h3>The challenge</h3>
+            <p>Employees required different applications and configurations depending on their office and department. Manual assignments made consistent onboarding more difficult.</p>
+            <h3>My contribution</h3>
+            <p>As a primary technical owner of the production Intune environment, I co-designed provisioning workflows, led group-targeting decisions and collaborated with the service desk on employee attributes used for application assignment.</p>
+            <h3>Implementation</h3>
+            <p>The approach combined automatic enrollment, dynamic groups, Windows configuration profiles, compliance policies, application assignments and remediation scripts. Changes were tested with pilot groups before broader rollout.</p>
+            <p class="outcome">The resulting workflow enabled new Windows endpoint provisioning in under 30 minutes.</p>
+          </div>
+        </article>
+
+        <div class="project-grid">
+          <article id="identity-management" class="project">
+            <span class="classification">Professional experience</span>
+            <h3>Identity and access management</h3>
+            <p>Supported identity administration across Microsoft Entra ID and Active Directory, including group membership logic, authentication controls, Conditional Access, MFA and user lifecycle workflows.</p>
+            <p>Also supported privileged access workflows and core directory services.</p>
+            <ul class="tags" aria-label="Technologies"><li>Entra ID</li><li>Active Directory</li><li>MFA</li><li>Conditional Access</li></ul>
+          </article>
+          <article id="infrastructure-modernization" class="project">
+            <span class="classification">Professional experience</span>
+            <h3>Multi-office infrastructure modernization</h3>
+            <p>Contributed to infrastructure modernization across more than ten office locations, supporting technical coordination and continuity during change.</p>
+            <p>Worked with the broader IT team to support enterprise systems and endpoint modernization activities.</p>
+            <ul class="tags" aria-label="Technologies"><li>Enterprise infrastructure</li><li>Windows</li><li>Service delivery</li></ul>
+          </article>
+
+          <!--
+          ADD COMPLETED ENGINEERING PROJECTS HERE.
+          Copy a project article and assign a unique id (for example aws-networking-lab).
+          Use exactly one of these classifications:
+            classification             Professional experience
+            classification independent Independent project
+            classification illustrative Illustrative scenario
+          For a longer case study, link to a real page with a relative URL, such as
+          engineering/azure/virtual-network-deployment.html, only after creating it.
+          Do not advertise unfinished projects or claim lab work as production experience.
+          -->
+        </div>
+      </section>
+    </div>
+
+    <section class="solutions" id="solutions" aria-labelledby="solutions-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="solutions-heading">Customer-facing solutions</h2>
+          <p>Illustrative scenarios showing how I would translate technical requirements into a solution, explain trade-offs, and define measurable success criteria. These are hypothetical designs, not completed client engagements.</p>
+        </div>
+
+        <article class="scenario" id="onboarding-solution">
+          <div>
+            <span class="classification illustrative">Illustrative scenario</span>
+            <h3>Standardizing employee onboarding</h3>
+            <p>A multi-office organization wants to reduce manual setup, deliver role-appropriate applications and improve the consistency of employee access.</p>
+            <ul class="tags" aria-label="Solution focus"><li>Discovery</li><li>Endpoint modernization</li><li>Proof of concept</li></ul>
+          </div>
+          <ol>
+            <li><strong>Discover</strong> Identify application requirements, employee attribute gaps, support workload and current provisioning delays.</li>
+            <li><strong>Design and pilot</strong> Propose group-based targeting and automatic enrollment. Test standard users and incomplete onboarding records with a small pilot group.</li>
+            <li><strong>Validate</strong> Compare provisioning time, correct application assignment, support requests and compliance against the baseline.</li>
+            <li><strong>Recommend</strong> Expand in phases if success criteria are met; pause if users receive applications or access outside their role.</li>
+          </ol>
+        </article>
+
+        <article class="scenario" id="controls-readiness-solution">
+          <div>
+            <span class="classification illustrative">Illustrative scenario</span>
+            <h3>Identity and endpoint controls readiness</h3>
+            <p>An organization wants to understand whether identity and device controls are consistently configured, documented and ready for a formal review.</p>
+            <ul class="tags" aria-label="Solution focus"><li>Identity security</li><li>Control assessment</li><li>IT audit readiness</li></ul>
+          </div>
+          <ol>
+            <li><strong>Define scope</strong> Agree on populations of accounts, devices, key policies and stakeholders.</li>
+            <li><strong>Collect evidence</strong> Review approved, sanitized policy exports and documentation for authentication, privileged access and device compliance.</li>
+            <li><strong>Identify gaps</strong> Compare observed configurations to agreed control objectives; distinguish missing evidence from confirmed control deficiencies.</li>
+            <li><strong>Prioritize remediation</strong> Present findings by business impact and agree on ownership, timelines and follow-up validation.</li>
+          </ol>
+        </article>
+
+        <!--
+        ADD COMPLETED CUSTOMER-FACING SOLUTION PAGES HERE.
+        Use the illustrative classification for hypothetical discovery, demos,
+        business cases or proposals; never imply a real client or measured ROI.
+        -->
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section credentials" id="credentials" aria-labelledby="credentials-heading">
+        <div class="section-head">
+          <h2 id="credentials-heading">Credentials &amp; education</h2>
+          <p>Professional qualifications supporting an enterprise IT and security background.</p>
+        </div>
+        <div class="credential-grid">
+          <div class="credential-list">
+            <h3>Certifications and exams</h3>
+            <ul>
+              <li>CISSP and CCSP</li>
+              <li>CompTIA Security+, CySA+ and PenTest+</li>
+              <li>Microsoft exams passed: MD-102 and SC-300</li>
+              <li>Okta Certified Professional</li>
+            </ul>
+          </div>
+          <div class="credential-list">
+            <h3>Education</h3>
+            <ul>
+              <li>Master's degree in Cybersecurity</li>
+              <li>Accounting degree</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-inner">
+      <div>
+        <h2>Let's connect.</h2>
+        <p>Kye Hunter · Enterprise Systems &amp; Endpoint Engineer</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://www.linkedin.com/in/kye-hunter">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="back-top" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!--
+  MAINTENANCE AND PRE-PUBLICATION CHECKLIST
+  This is a self-contained HTML file; rename it index.html for GitHub Pages.
+  Portfolio architecture as completed work grows:
+    index.html
+    assets/images/ and assets/documents/ (approved public materials only)
+    engineering/index.html
+    engineering/microsoft/ | azure/ | aws/ | cybersecurity/ | it-audit/
+    solutions/index.html
+    solutions/solution-design/ | demonstrations/ | business-cases/
+  Future subpages can reuse the style above or extract it to a shared stylesheet.
+  Before adding a hyperlink, create its destination and test it locally.
+  Before uploading a public repository, personally verify every professional claim,
+  employment scope, degree, credential, metric, timeframe and LinkedIn URL.
+  The claims in this draft are drawn from the original starter and Kye's reported
+  experience, not independently verified employer records. The specific savings
+  estimate, migration totals and uncorroborated technical details were not added.
+  Review confidentiality and avoid proprietary screenshots, credentials, tenant
+  identifiers, internal network architecture, employer data and proprietary code.
+  For each new project: document context, classification, personal contribution,
+  technical approach, testing, results (or proposed success criteria), and limits.
+  -->
+</body>
+</html>
